@@ -1,0 +1,14 @@
+{
+  "id": "szymonkapiski/s6e5-xgb-optuna",
+  "title": "s6e5-xgb-optuna",
+  "code_file": "xgb_optuna.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "competition_sources": ["playground-series-s6e5"],
+  "dataset_sources": [],
+  "kernel_sources": []
+}

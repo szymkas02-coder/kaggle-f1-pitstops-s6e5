@@ -1,0 +1,34 @@
+# --- Kaggle competition data (theirs, not ours; ~93 MB) ---
+data/
+
+# --- Regenerable model artifacts (OOF / test vectors, submissions) ---
+*.npy
+*.csv
+!eda_outputs/*.csv          # keep small EDA summary tables if any
+submissions/
+kernels/**/output/
+
+# --- Optuna study databases ---
+*.db
+
+# --- Logs ---
+*.log
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+env/
+
+# --- Editor / OS / harness ---
+.claude/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# --- Stray root artifacts ---
+_ckpt/
+best_params.json
+optuna_trials.csv

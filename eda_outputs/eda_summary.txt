@@ -1,0 +1,98 @@
+======================================================================
+train: (439140, 16)   test: (188165, 15)
+target rate: 0.19898  (pos=87381)
+
+--- columns: dtype | nunique | n_missing (train) ---
+  id                        int64      nuniq=439140  miss=     0
+  Driver                    object     nuniq=   887  miss=     0
+  Compound                  object     nuniq=     5  miss=     0
+  Race                      object     nuniq=    26  miss=     0
+  Year                      int64      nuniq=     4  miss=     0
+  PitStop                   int64      nuniq=     2  miss=     0
+  LapNumber                 int64      nuniq=    78  miss=     0
+  Stint                     int64      nuniq=     8  miss=     0
+  TyreLife                  float64    nuniq=    78  miss=     0
+  Position                  int64      nuniq=    20  miss=     0
+  LapTime (s)               float64    nuniq= 37719  miss=     0
+  LapTime_Delta             float64    nuniq= 57532  miss=     0
+  Cumulative_Degradation    float64    nuniq=142701  miss=     0
+  RaceProgress              float64    nuniq=  1898  miss=     0
+  Position_Change           float64    nuniq=    37  miss=     0
+  PitNextLap                float64    nuniq=     2  miss=     0
+
+--- missing in test ---
+
+numeric features (11): ['Year', 'PitStop', 'LapNumber', 'Stint', 'TyreLife', 'Position', 'LapTime (s)', 'LapTime_Delta', 'Cumulative_Degradation', 'RaceProgress', 'Position_Change']
+categorical features (3): ['Driver', 'Compound', 'Race']
+
+--- numeric describe (train) ---
+                           count         mean        std          min         25%          50%          75%       max
+Year                    439140.0  2023.523544   1.024930  2022.000000  2023.00000  2024.000000  2024.000000  2025.000
+PitStop                 439140.0     0.136118   0.342915     0.000000     0.00000     0.000000     0.000000     1.000
+LapNumber               439140.0    23.105909  16.958261     1.000000     9.00000    19.000000    36.000000    78.000
+Stint                   439140.0     1.789113   0.950194     1.000000     1.00000     2.000000     2.000000     8.000
+TyreLife                439140.0    14.158231   9.801338     1.000000     6.00000    12.000000    20.000000    77.000
+Position                439140.0     9.630339   5.278770     1.000000     5.00000    10.000000    14.000000    20.000
+LapTime (s)             439140.0    90.948735  19.772769    67.694000    82.62100    90.521000    98.471000  2507.607
+LapTime_Delta           439140.0    -3.770040  43.945759 -2403.895000    -8.88400    -0.295000     0.115000  2423.932
+Cumulative_Degradation  439140.0   -25.721759  54.766573  -274.564000   -46.56625   -20.994000    -6.199000  2412.026
+RaceProgress            439140.0     0.337661   0.253277     0.012821     0.12987     0.269231     0.513158     1.000
+Position_Change         439140.0     0.101542   4.006765   -18.000000    -1.00000     0.000000     2.000000    18.000
+
+--- train vs test mean (drift check) ---
+  Year                      train=   2023.5235  test=   2023.5284
+  PitStop                   train=      0.1361  test=      0.1363
+  LapNumber                 train=     23.1059  test=     23.0502
+  Stint                     train=      1.7891  test=      1.7842
+  TyreLife                  train=     14.1582  test=     14.1606
+  Position                  train=      9.6303  test=      9.6045
+  LapTime (s)               train=     90.9487  test=     90.9869
+  LapTime_Delta             train=     -3.7700  test=     -3.5778
+  Cumulative_Degradation    train=    -25.7218  test=    -25.8495
+  RaceProgress              train=      0.3377  test=      0.3367
+  Position_Change           train=      0.1015  test=      0.1068
+
+--- pit rate by Compound ---
+                  mean   count
+Compound                      
+HARD          0.327537  170518
+SOFT          0.193475   38744
+INTERMEDIATE  0.152284   17382
+MEDIUM        0.101131  211141
+WET           0.025092    1355
+
+--- pit rate by Stint ---
+           mean   count
+Stint                  
+2      0.391104  129536
+3      0.293105   69238
+4      0.171666   18903
+1      0.059818  216288
+5      0.053025    4281
+8      0.020000      50
+6      0.019231     728
+7      0.000000     116
+
+--- pit rate by Year ---
+          mean   count
+Year                  
+2024  0.295319  127110
+2025  0.284389   92894
+2022  0.266505   82989
+2023  0.009607  136147
+
+races: train=26 test=26 only_in_test=set() only_in_train=set()
+drivers: train=887 test=801 test_unseen_drivers=0
+
+--- |corr| with target (numeric) ---
+TyreLife                  0.273510
+LapNumber                 0.267057
+Stint                     0.198193
+RaceProgress              0.185477
+Cumulative_Degradation   -0.167401
+Year                      0.125267
+PitStop                   0.048567
+Position_Change           0.046230
+LapTime (s)              -0.034096
+Position                  0.021348
+LapTime_Delta            -0.004946

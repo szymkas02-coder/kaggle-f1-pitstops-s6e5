@@ -1,0 +1,14 @@
+{
+  "id": "szymonkapiski/s6e5-cat-optuna",
+  "title": "s6e5-cat-optuna",
+  "code_file": "cat_optuna.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "competition_sources": ["playground-series-s6e5"],
+  "dataset_sources": [],
+  "kernel_sources": []
+}
